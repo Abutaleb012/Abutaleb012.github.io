@@ -381,10 +381,10 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">ما أعمل عليه</span><h2>آخر المستجدات</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-11">نوفمبر 2026</time><div><b>نقلتُ تحليل جازان إلى السحابة مع Wherobots</b><span>ارتفاع المباني ومؤشر NDVI من Sentinel-2 بلغة SQL المكانية على Apache Sedona. <a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">شاهد الدفاتر</a></span></div></li>
         <li class="rv"><time datetime="2026-10">أكتوبر 2026</time><div><b>نشرتُ القصة الكاملة لبحث الدكتوراه عن الانسكابات النفطية</b><span>القرارات والنتائج وما فاجأني. <a href="oil-spill/">اقرأها</a></span></div></li>
         <li class="rv"><time datetime="2026-10">أكتوبر 2026</time><div><b>وثّقتُ كود كواشف النواة</b><span>ملفات README بالمنهجية والنتائج لـ KOSP و KMSD و KSMF و KASD على GitHub.</span></div></li>
         <li class="rv"><time datetime="2026-07">يوليو 2026</time><div><b>أطلس نتائج القدرات في جازان</b><span>214 مدرسة حُددت مواقعها من أسمائها العربية وتم التحقق منها واحدة واحدة. <a href="https://abutaleb012.github.io/jazan-qudurat-performance/" target="_blank" rel="noopener">افتح الخريطة</a></span></div></li>
-        <li class="rv"><time datetime="2026-06">يونيو 2026</time><div><b>نموذج التلوث بالألغام في اليمن وخريطة الإجهاد المائي لمراكز البيانات</b><span>تحليلان في العمل الإنساني والبنية التحتية، نُشرا على LinkedIn.</span></div></li>
       </ol>
     </div>
   </section>
@@ -392,7 +392,7 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="kicker">أعمال مختارة</span><h2>خمسة مشاريع أعتز بها</h2></div>
+        <div><span class="kicker">أعمال مختارة</span><h2>ستة مشاريع أعتز بها</h2></div>
         <p class="read">بحث علمي، وعمل إنساني، ومشاريع للعملاء. كل واحد منها بدأ بسؤال لم أستطع الإجابة عنه من خلف المكتب.</p>
       </div>
 
@@ -505,6 +505,27 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
           <p class="read">في وزارة الحج والعمرة، عبر يوروكونسلت، أدير البيانات الجغرافية للبنية التحتية في مكة المكرمة ومنى وعرفات: نقاط الخدمة ومسارات الحشود ومناطق الطوارئ وطبقات الجاهزية لنحو 1.7 مليون حاج في موسم 1447 هـ. دققتُ منظمة ArcGIS Online فوجدتُ أن 83% من الطبقات لا تلتزم بمعيار البيانات الوصفية، فكتبتُ برمجيات بلغة Python تنسخ كل طبقة احتياطياً وتصحح البيانات الوصفية آلياً.</p>
           <p class="read">وبنيتُ قاعدة بيانات جغرافية بـ PostGIS و ArcSDE لأصول البنية التحتية، ونشرتُ Field Maps و Survey123 ولوحات المعلومات للفرق الميدانية، وقدمتُ للقيادات مقارنة موسمي 1446 و1447 هـ باللغة العربية.</p>
           <div class="chips"><span>ArcGIS Online</span><span>ArcGIS API for Python</span><span>PostGIS · ArcSDE</span><span>Field Maps · Survey123</span><span>معايير الهيئة العامة للمساحة</span></div>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="media rv">
+          <div class="frame"><img src="../img/wb_ndvi.webp" alt="خريطة مؤشر NDVI لمدينة جازان من مشهد Sentinel-2 L2A بتاريخ 29 أبريل 2025، تظهر فيها المزارع باللون الأخضر شرق المدينة والمناطق العمرانية باللون البرتقالي" width="633" height="400" loading="lazy" style="height:auto;object-fit:contain"></div>
+          <div class="frame dk" style="margin-top:.7rem"><img src="../img/wb_bldg.webp" alt="مضلعات مباني جازان على خريطة أساس داكنة، ملونة حسب متوسط الارتفاع من البنفسجي للأراضي المنخفضة إلى الأخضر لأعلى المباني" width="494" height="302" loading="lazy" style="height:auto;object-fit:contain"></div>
+          <p class="figcap">في الأعلى: مؤشر NDVI بدقة 10 م من أصفى مشهد Sentinel-2 فوق جازان. في الأسفل: مضلعات مباني Overture ملونة حسب متوسط الارتفاع، من البنفسجي للمنخفض إلى الأخضر للمرتفع.</p>
+        </div>
+        <div class="txt rv">
+          <span class="kicker">التحليل الجغرافي السحابي · Wherobots · 2026</span>
+          <h3>جازان في السحابة بلغة SQL المكانية</h3>
+          <p class="read">أردتُ أن أعرف هل يمكن لمحرك مكاني سحابي أن يحل محل أجزاء من عملي في Google Earth Engine و ArcGIS، فجربتُ منصة Wherobots المبنية على Apache Sedona فوق جازان. في ظهيرة واحدة ربطتُ مضلعات مباني Overture بنموذج الارتفاع الرقمي Copernicus بدقة 30 م لحساب متوسط الارتفاع تحت كل مبنى، ثم بحثتُ في فهرس Sentinel-2 (STAC) عن أصفى مشهد وحسبتُ مؤشر NDVI مباشرة من ملفات GeoTIFF المحسّنة للسحابة، دون تنزيل أي بيانات إلى جهازي.</p>
+          <p class="read">جاءت أول نتيجة لمؤشر NDVI بقيم خارج النطاق الصحيح من −1 إلى 1. والسبب إزاحة الانعكاس البالغة −0.1 في إصدارات المعالجة الأحدث من Sentinel-2، فطبقتُ معامل القياس والإزاحة من البيانات الوصفية في STAC وأخفيتُ قيم الانعكاس غير الموجبة.</p>
+          <div class="figures">
+            <div><b class="num" data-to="24229">24,229</b><span>مبنى حُسب ارتفاعه باستخدام RS_ZonalStats</span></div>
+            <div><b class="num" data-to="16.5" data-dec="1" data-suf="%">16.5%</b><span>من بكسلات اليابسة مغطاة بالنبات، معظمها مزارع شرق المدينة</span></div>
+            <div><b class="num" data-to="0.93" data-dec="2" data-pre="$">$0.93</b><span>تكلفة الحوسبة لأول جلسة كاملة على الدفتر</span></div>
+          </div>
+          <div class="chips"><span>Wherobots Cloud</span><span>Apache Sedona</span><span>SQL المكانية</span><span>Sentinel-2 L2A</span><span>Copernicus DEM</span><span>Overture Maps</span></div>
+          <div class="repolinks"><span>الكود:</span><a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">jazan-wherobots</a></div>
         </div>
       </article>
     </div>
@@ -685,6 +706,7 @@ document.getElementById("gallery").innerHTML=LIVE.map(m=>`
 /* project index */
 const GROUPS={rs:"الاستشعار عن بعد",ent:"نظم المعلومات المؤسسية",mar:"البيئة البحرية",urb:"المدن والبنية التحتية",hum:"المخاطر والعمل الإنساني",bim:"GeoBIM والتعليم"};
 const P=[
+ {g:"rs",t:"جازان على Wherobots: ارتفاع المباني ومؤشر NDVI",c:"تحليل سحابي، Apache Sedona",p:"2026",d:"ربط مباني Overture بنموذج الارتفاع Copernicus بدقة 30 م باستخدام RS_ZonalStats، وحساب NDVI من أصفى مشهد Sentinel-2 L2A مقتطعاً من ملفات GeoTIFF المحسّنة للسحابة.",r:"24,229 مبنى بمتوسط ارتفاع، و16.5% من بكسلات اليابسة مغطاة بالنبات في 29 أبريل 2025.",code:GH+"jazan-wherobots"},
  {g:"rs",t:"كشف الانسكابات النفطية بالصور فائقة الطيفية (الدكتوراه)",c:"جامعة جورج ميسون",p:"2015–2023",d:"أربعة كواشف قائمة على النواة (KSMF و KASD و KMSD و KOSP) مع تحويل MNF، اختُبرت على مشهد انسكاب مصنف.",r:"حقق كاشف النواة مع MNF قيمة F1 بلغت 0.76 مقابل 0.35 للإسقاط الخطي. اكتملت الأطروحة في 2023.",code:GH+"KOSP"},
  {g:"rs",t:"كشف الأهداف فائقة الطيفية في أجواء صحراوية",c:"NASA EMIT، ساحل البحر الأحمر",p:"2026",d:"خمسة كواشف (SAM و MF و ACE و CEM و RX) اختُبرت على أهداف اصطناعية في مشاهد EMIT أُضعفت بنموذج 6S.",r:"يفشل SAM عند عمق بصري 0.75 بينما يصمد MF و ACE و CEM بعد 2.0. مخطوطة لمجلة IEEE TGRS."},
  {g:"hum",t:"قابلية التلوث بالألغام في اليمن",c:"نزع الألغام الإنساني",p:"2026",d:"تسعة متغيرات من الأقمار الصناعية والبيانات المفتوحة في Google Earth Engine، بوزن أكبر لكثافة النزاع والقرب من الطرق.",r:"أعلى 20% من المساحة تضم 48.7% من 3,232 حادثة ألغام وعبوات مؤكدة."},

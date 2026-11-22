@@ -358,10 +358,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">What I'm working on</span><h2>Latest</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-11">Nov 2026</time><div><b>Took Jazan to the cloud with Wherobots</b><span>Building elevation and Sentinel-2 NDVI with spatial SQL on Apache Sedona. <a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">See the notebooks</a></span></div></li>
         <li class="rv"><time datetime="2026-10">Oct 2026</time><div><b>Published the full story of my PhD oil spill research</b><span>The decisions, the results, and what surprised me. <a href="oil-spill/">Read it</a></span></div></li>
         <li class="rv"><time datetime="2026-10">Oct 2026</time><div><b>Documented my kernel detector code</b><span>READMEs with methods and results for KOSP, KMSD, KSMF, and KASD on GitHub.</span></div></li>
         <li class="rv"><time datetime="2026-07">Jul 2026</time><div><b>Jazan Qudurat performance atlas</b><span>214 schools geocoded from Arabic names and verified one by one. <a href="https://abutaleb012.github.io/jazan-qudurat-performance/" target="_blank" rel="noopener">Open the map</a></span></div></li>
-        <li class="rv"><time datetime="2026-06">Jun 2026</time><div><b>Yemen mine-contamination model and Saudi data center water-stress map</b><span>Two humanitarian and infrastructure analyses, shared on LinkedIn.</span></div></li>
       </ol>
     </div>
   </section>
@@ -369,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="kicker">Selected work</span><h2>Five projects I'm proud of</h2></div>
+        <div><span class="kicker">Selected work</span><h2>Six projects I'm proud of</h2></div>
         <p class="read">Research, humanitarian work, and client delivery. Each one started with a question I couldn't answer from a desk.</p>
       </div>
 
@@ -482,6 +482,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
           <p class="read">At the Ministry of Hajj and Umrah, through Euroconsult, I manage GIS data for infrastructure across Makkah, Mina, and Arafat: service points, crowd routing, emergency zones, and readiness layers for about 1.7 million pilgrims in the 1447 season. I audited the ArcGIS Online organization and found 83% of the layers failed the metadata standard, then wrote Python scripts that back up every layer and fixed the metadata automatically.</p>
           <p class="read">I also built the PostGIS and ArcSDE geodatabase for infrastructure assets, deployed Field Maps, Survey123, and Dashboards for field teams, and delivered the 1446 versus 1447 season comparison to senior leadership in Arabic.</p>
           <div class="chips"><span>ArcGIS Online</span><span>ArcGIS API for Python</span><span>PostGIS · ArcSDE</span><span>Field Maps · Survey123</span><span>GEOSA standards</span></div>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="media rv">
+          <div class="frame"><img src="img/wb_ndvi.webp" alt="NDVI map of Jazan city from a Sentinel-2 L2A scene on 29 April 2025, with green farmland east of the city and orange built-up areas" width="633" height="400" loading="lazy" style="height:auto;object-fit:contain"></div>
+          <div class="frame dk" style="margin-top:.7rem"><img src="img/wb_bldg.webp" alt="Jazan building footprints on a dark basemap, colored by mean elevation from purple for low ground to green for the highest buildings" width="494" height="302" loading="lazy" style="height:auto;object-fit:contain"></div>
+          <p class="figcap">Top: 10 m NDVI from the clearest Sentinel-2 scene over Jazan. Bottom: Overture building footprints colored by mean elevation, purple low to green high.</p>
+        </div>
+        <div class="txt rv">
+          <span class="kicker">Cloud-native geospatial · Wherobots · 2026</span>
+          <h3>Jazan in the cloud, with spatial SQL</h3>
+          <p class="read">I wanted to know whether a cloud-native spatial engine could replace parts of my Google Earth Engine and ArcGIS workflow, so I tested Wherobots, built on Apache Sedona, over Jazan. In one afternoon I joined Overture building footprints with the Copernicus 30 m DEM to get the mean elevation under every building, then searched the Sentinel-2 STAC catalog for the clearest scene and computed NDVI straight from Cloud Optimized GeoTIFFs. Nothing was downloaded to my machine.</p>
+          <p class="read">My first NDVI came back with values outside the valid range of −1 to 1. The cause was the −0.1 reflectance offset in newer Sentinel-2 processing baselines, so I applied the scale and offset from the STAC metadata and masked non-positive reflectance.</p>
+          <div class="figures">
+            <div><b class="num" data-to="24229">24,229</b><span>buildings given an elevation with RS_ZonalStats</span></div>
+            <div><b class="num" data-to="16.5" data-dec="1" data-suf="%">16.5%</b><span>of land pixels vegetated, mostly farms east of the city</span></div>
+            <div><b class="num" data-to="0.93" data-dec="2" data-pre="$">$0.93</b><span>of compute for my first full notebook session</span></div>
+          </div>
+          <div class="chips"><span>Wherobots Cloud</span><span>Apache Sedona</span><span>Spatial SQL</span><span>Sentinel-2 L2A</span><span>Copernicus DEM</span><span>Overture Maps</span></div>
+          <div class="repolinks"><span>Code:</span><a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">jazan-wherobots</a></div>
         </div>
       </article>
     </div>
@@ -662,6 +683,7 @@ document.getElementById("gallery").innerHTML=LIVE.map(m=>`
 /* project index */
 const GROUPS={rs:"Remote sensing",ent:"Enterprise GIS",mar:"Marine",urb:"Urban and infrastructure",hum:"Hazards and humanitarian",bim:"GeoBIM and teaching"};
 const P=[
+ {g:"rs",t:"Jazan on Wherobots: building elevation and NDVI",c:"Cloud-native, Apache Sedona",p:"2026",d:"Overture buildings joined with the Copernicus 30 m DEM using RS_ZonalStats, and NDVI from the clearest Sentinel-2 L2A scene clipped from Cloud Optimized GeoTIFFs.",r:"24,229 buildings with mean elevation; 16.5% of land pixels vegetated on 29 April 2025.",code:GH+"jazan-wherobots"},
  {g:"rs",t:"Oil spill detection with hyperspectral imagery (PhD)",c:"George Mason University",p:"2015–2023",d:"Four kernel detectors (KSMF, KASD, KMSD, KOSP) combined with Minimum Noise Fraction and tested on a labeled oil-spill scene.",r:"Kernel OSP with MNF reached an F1 score of 0.76 versus 0.35 for linear OSP. Dissertation completed 2023.",code:GH+"KOSP"},
  {g:"rs",t:"Hyperspectral target detection under desert atmospheres",c:"NASA EMIT, Red Sea coast",p:"2026",d:"Five detectors (SAM, MF, ACE, CEM, RX) tested on synthetic targets in EMIT scenes degraded with 6S radiative transfer.",r:"SAM breaks down at aerosol optical depth 0.75; MF, ACE, and CEM stay robust beyond 2.0. Manuscript for IEEE TGRS."},
  {g:"hum",t:"Yemen mine-contamination susceptibility",c:"Humanitarian demining",p:"2026",d:"Nine satellite and open-data variables in Google Earth Engine, weighted toward conflict density and road access.",r:"The top 20% zone holds 48.7% of 3,232 confirmed mine and IED events."},
