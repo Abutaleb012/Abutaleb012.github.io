@@ -358,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">What I'm working on</span><h2>Latest</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Mapped where rainwater ponds in Jazan</b><span>20 terrain-derived priority zones from a Wherobots analysis, on an interactive satellite map. <a href="https://abutaleb012.github.io/jazan-ponding-map/" target="_blank" rel="noopener">Open the map</a></span></div></li>
         <li class="rv"><time datetime="2026-11">Nov 2026</time><div><b>Took Jazan to the cloud with Wherobots</b><span>Building elevation and Sentinel-2 NDVI with spatial SQL on Apache Sedona. <a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">See the notebooks</a></span></div></li>
         <li class="rv"><time datetime="2026-10">Oct 2026</time><div><b>Published the full story of my PhD oil spill research</b><span>The decisions, the results, and what surprised me. <a href="oil-spill/">Read it</a></span></div></li>
         <li class="rv"><time datetime="2026-10">Oct 2026</time><div><b>Documented my kernel detector code</b><span>READMEs with methods and results for KOSP, KMSD, KSMF, and KASD on GitHub.</span></div></li>
@@ -496,13 +497,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
           <h3>Jazan in the cloud, with spatial SQL</h3>
           <p class="read">I wanted to know whether a cloud-native spatial engine could replace parts of my Google Earth Engine and ArcGIS workflow, so I tested Wherobots, built on Apache Sedona, over Jazan. In one afternoon I joined Overture building footprints with the Copernicus 30 m DEM to get the mean elevation under every building, then searched the Sentinel-2 STAC catalog for the clearest scene and computed NDVI straight from Cloud Optimized GeoTIFFs. Nothing was downloaded to my machine.</p>
           <p class="read">My first NDVI came back with values outside the valid range of −1 to 1. The cause was the −0.1 reflectance offset in newer Sentinel-2 processing baselines, so I applied the scale and offset from the STAC metadata and masked non-positive reflectance.</p>
+          <p class="read">I went back to Wherobots with a harder question: where does rainwater pond in Jazan? I filled depressions in the GEDTM30 terrain model with Priority-Flood, kept the low spots that survived a smoothing test, and grouped them into 20 priority zones to inspect first after heavy rain. <a href="https://abutaleb012.github.io/jazan-ponding-map/" target="_blank" rel="noopener">Explore the live ponding map</a>.</p>
           <div class="figures">
             <div><b class="num" data-to="24229">24,229</b><span>buildings given an elevation with RS_ZonalStats</span></div>
             <div><b class="num" data-to="16.5" data-dec="1" data-suf="%">16.5%</b><span>of land pixels vegetated, mostly farms east of the city</span></div>
             <div><b class="num" data-to="0.93" data-dec="2" data-pre="$">$0.93</b><span>of compute for my first full notebook session</span></div>
           </div>
           <div class="chips"><span>Wherobots Cloud</span><span>Apache Sedona</span><span>Spatial SQL</span><span>Sentinel-2 L2A</span><span>Copernicus DEM</span><span>Overture Maps</span></div>
-          <div class="repolinks"><span>Code:</span><a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">jazan-wherobots</a></div>
+          <div class="repolinks"><span>Code:</span><a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">jazan-wherobots</a><a href="https://github.com/Abutaleb012/jazan-ponding-map" target="_blank" rel="noopener">jazan-ponding-map</a></div>
         </div>
       </article>
     </div>
@@ -667,6 +669,7 @@ document.getElementById("ticker").innerHTML=[...TICK,...TICK].map(t=>`<span>${es
 
 /* live maps */
 const LIVE=[
+ {img:"live_ponding",t:"Where Jazan's low ground holds water",d:"127 terrain low spots grouped into 20 zones to inspect first after heavy rain, 675 ha of them more than 1 m deep.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
  {img:"live_water",t:"Saudi data centers vs. water stress",d:"43 data centers over 482 real Aqueduct 4.0 sub-basins. Nearly the whole country sits in extremely high stress.",live:PG+"saudi-datacenters-water-stress/",code:GH+"saudi-datacenters-water-stress"},
  {img:"live_poi",t:"Jazan points of interest",d:"710 restaurants, 383 cafes, and 174 schools, searched in Arabic and English.",live:PG+"jazan-map/jazan_map.html",code:GH+"jazan-map"},
  {img:"live_route",t:"Click anywhere, watch Dijkstra route",d:"Pick two points and the algorithm searches Jazan's road network live.",live:PG+"jazan-dijkstra/jazan_dijkstra_interactive.html",code:GH+"jazan-dijkstra"},
@@ -684,6 +687,7 @@ document.getElementById("gallery").innerHTML=LIVE.map(m=>`
 const GROUPS={rs:"Remote sensing",ent:"Enterprise GIS",mar:"Marine",urb:"Urban and infrastructure",hum:"Hazards and humanitarian",bim:"GeoBIM and teaching"};
 const P=[
  {g:"rs",t:"Jazan on Wherobots: building elevation and NDVI",c:"Cloud-native, Apache Sedona",p:"2026",d:"Overture buildings joined with the Copernicus 30 m DEM using RS_ZonalStats, and NDVI from the clearest Sentinel-2 L2A scene clipped from Cloud Optimized GeoTIFFs.",r:"24,229 buildings with mean elevation; 16.5% of land pixels vegetated on 29 April 2025.",code:GH+"jazan-wherobots"},
+ {g:"hum",t:"Jazan rainwater ponding priority zones",c:"Cloud-native, Wherobots",p:"2026",d:"Depressions filled in the GEDTM30 terrain model with Priority-Flood, tested for stability after smoothing, and grouped into priority zones for inspection.",r:"127 low spots in 20 zones covering 1,266 ha, 675 ha of it more than 1 m deep.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
  {g:"rs",t:"Oil spill detection with hyperspectral imagery (PhD)",c:"George Mason University",p:"2015–2023",d:"Four kernel detectors (KSMF, KASD, KMSD, KOSP) combined with Minimum Noise Fraction and tested on a labeled oil-spill scene.",r:"Kernel OSP with MNF reached an F1 score of 0.76 versus 0.35 for linear OSP. Dissertation completed 2023.",code:GH+"KOSP"},
  {g:"rs",t:"Hyperspectral target detection under desert atmospheres",c:"NASA EMIT, Red Sea coast",p:"2026",d:"Five detectors (SAM, MF, ACE, CEM, RX) tested on synthetic targets in EMIT scenes degraded with 6S radiative transfer.",r:"SAM breaks down at aerosol optical depth 0.75; MF, ACE, and CEM stay robust beyond 2.0. Manuscript for IEEE TGRS."},
  {g:"hum",t:"Yemen mine-contamination susceptibility",c:"Humanitarian demining",p:"2026",d:"Nine satellite and open-data variables in Google Earth Engine, weighted toward conflict density and road access.",r:"The top 20% zone holds 48.7% of 3,232 confirmed mine and IED events."},
