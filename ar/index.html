@@ -381,10 +381,10 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">ما أعمل عليه</span><h2>آخر المستجدات</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-12">ديسمبر 2026</time><div><b>حاكيتُ عاصفة مطرية غزيرة تُغرق مدينة جازان</b><span>عاصفة تصميمية بمقدار 80 مم خلال ساعتين، وُجّهت مياهها فوق تضاريس بدقة 30 م باستخدام نموذج الفيضانات MRRpy، مع عرض متحرك ساعة بساعة. <a href="https://abutaleb012.github.io/jazan-flood-simulation/" target="_blank" rel="noopener">افتح الخريطة</a></span></div></li>
         <li class="rv"><time datetime="2026-12">ديسمبر 2026</time><div><b>رسمتُ خريطة أماكن تجمّع مياه الأمطار في جازان</b><span>20 منطقة أولوية مستخرجة من التضاريس بتحليل على Wherobots، على خريطة تفاعلية بصور الأقمار الصناعية. <a href="https://abutaleb012.github.io/jazan-ponding-map/" target="_blank" rel="noopener">افتح الخريطة</a></span></div></li>
         <li class="rv"><time datetime="2026-11">نوفمبر 2026</time><div><b>نقلتُ تحليل جازان إلى السحابة مع Wherobots</b><span>ارتفاع المباني ومؤشر NDVI من Sentinel-2 بلغة SQL المكانية على Apache Sedona. <a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">شاهد الدفاتر</a></span></div></li>
         <li class="rv"><time datetime="2026-10">أكتوبر 2026</time><div><b>نشرتُ القصة الكاملة لبحث الدكتوراه عن الانسكابات النفطية</b><span>القرارات والنتائج وما فاجأني. <a href="oil-spill/">اقرأها</a></span></div></li>
-        <li class="rv"><time datetime="2026-10">أكتوبر 2026</time><div><b>وثّقتُ كود كواشف النواة</b><span>ملفات README بالمنهجية والنتائج لـ KOSP و KMSD و KSMF و KASD على GitHub.</span></div></li>
       </ol>
     </div>
   </section>
@@ -691,6 +691,7 @@ document.getElementById("ticker").innerHTML=[...TICK,...TICK].map(t=>`<span>${es
 
 /* live maps */
 const LIVE=[
+ {img:"live_flood",t:"أين تُغرق العاصفة الغزيرة مدينة جازان",d:"عاصفة تصميمية بمقدار 80 مم خلال ساعتين تغمر 8.76 كم² من اليابسة، معظمها جنوب شرق المطار. انقر أي موقع لمعرفة عمق المياه وتوقيتها.",live:PG+"jazan-flood-simulation/",code:GH+"jazan-flood-simulation"},
  {img:"live_ponding",t:"أين تتجمع مياه الأمطار في جازان",d:"127 منخفضاً في التضاريس مجمّعة في 20 منطقة تُفحص أولاً بعد الأمطار الغزيرة، منها 675 هكتاراً بعمق يزيد على متر.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
  {img:"live_water",t:"مراكز البيانات السعودية والإجهاد المائي",d:"43 مركز بيانات فوق 482 حوضاً فرعياً حقيقياً من Aqueduct 4.0. تقع المملكة كلها تقريباً في نطاق الإجهاد المائي المرتفع جداً.",live:PG+"saudi-datacenters-water-stress/",code:GH+"saudi-datacenters-water-stress"},
  {img:"live_poi",t:"نقاط الاهتمام في جازان",d:"710 مطاعم و383 مقهى و174 مدرسة، بحثاً بالعربية والإنجليزية.",live:PG+"jazan-map/jazan_map.html",code:GH+"jazan-map"},
@@ -710,6 +711,7 @@ const GROUPS={rs:"الاستشعار عن بعد",ent:"نظم المعلومات
 const P=[
  {g:"rs",t:"جازان على Wherobots: ارتفاع المباني ومؤشر NDVI",c:"تحليل سحابي، Apache Sedona",p:"2026",d:"ربط مباني Overture بنموذج الارتفاع Copernicus بدقة 30 م باستخدام RS_ZonalStats، وحساب NDVI من أصفى مشهد Sentinel-2 L2A مقتطعاً من ملفات GeoTIFF المحسّنة للسحابة.",r:"24,229 مبنى بمتوسط ارتفاع، و16.5% من بكسلات اليابسة مغطاة بالنبات في 29 أبريل 2025.",code:GH+"jazan-wherobots"},
  {g:"hum",t:"مناطق أولوية تجمّع مياه الأمطار في جازان",c:"تحليل سحابي، Wherobots",p:"2026",d:"ملء المنخفضات في نموذج التضاريس GEDTM30 بخوارزمية Priority-Flood، واختبار ثباتها بعد التنعيم، ثم تجميعها في مناطق أولوية للفحص.",r:"127 منخفضاً في 20 منطقة تغطي 1,266 هكتاراً، منها 675 هكتاراً بعمق يزيد على متر.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
+ {g:"hum",t:"محاكاة فيضان العاصفة في مدينة جازان",c:"نموذج فيضانات مفتوح المصدر، MRRpy",p:"2026",d:"عاصفة تصميمية بمقدار 80 مم خلال ساعتين على تضاريس FABDEM بدقة 30 م، مع حساب الجريان السطحي بطريقة SCS من أرقام منحنى GCN250، وتوجيه بموجة الانتشار ونموذج فيضان ثنائي الأبعاد، واستبعاد المنخفضات المتصلة بالبحر.",r:"8.76 كم² من اليابسة غُمرت في وقت ما، منها 2.14 كم² بعمق يزيد على 0.5 م و0.42 كم² بعمق يزيد على متر.",live:PG+"jazan-flood-simulation/",code:GH+"jazan-flood-simulation"},
  {g:"rs",t:"كشف الانسكابات النفطية بالصور فائقة الطيفية (الدكتوراه)",c:"جامعة جورج ميسون",p:"2015–2023",d:"أربعة كواشف قائمة على النواة (KSMF و KASD و KMSD و KOSP) مع تحويل MNF، اختُبرت على مشهد انسكاب مصنف.",r:"حقق كاشف النواة مع MNF قيمة F1 بلغت 0.76 مقابل 0.35 للإسقاط الخطي. اكتملت الأطروحة في 2023.",code:GH+"KOSP"},
  {g:"rs",t:"كشف الأهداف فائقة الطيفية في أجواء صحراوية",c:"NASA EMIT، ساحل البحر الأحمر",p:"2026",d:"خمسة كواشف (SAM و MF و ACE و CEM و RX) اختُبرت على أهداف اصطناعية في مشاهد EMIT أُضعفت بنموذج 6S.",r:"يفشل SAM عند عمق بصري 0.75 بينما يصمد MF و ACE و CEM بعد 2.0. مخطوطة لمجلة IEEE TGRS."},
  {g:"hum",t:"قابلية التلوث بالألغام في اليمن",c:"نزع الألغام الإنساني",p:"2026",d:"تسعة متغيرات من الأقمار الصناعية والبيانات المفتوحة في Google Earth Engine، بوزن أكبر لكثافة النزاع والقرب من الطرق.",r:"أعلى 20% من المساحة تضم 48.7% من 3,232 حادثة ألغام وعبوات مؤكدة."},
