@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ali Abutaleb, PhD | Remote Sensing and GIS</title>
-<meta name="description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, and live web maps.">
+<meta name="description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, 3D city models, and live web maps.">
 <meta name="author" content="Ali Abutaleb, PhD">
 <link rel="canonical" href="https://abutaleb012.github.io/">
 <link rel="alternate" hreflang="en" href="https://abutaleb012.github.io/">
 <link rel="alternate" hreflang="ar" href="https://abutaleb012.github.io/ar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ali Abutaleb, PhD | Remote Sensing and GIS">
-<meta property="og:description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, and live web maps.">
+<meta property="og:description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, 3D city models, and live web maps.">
 <meta property="og:url" content="https://abutaleb012.github.io/">
 <meta property="og:image" content="https://abutaleb012.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -358,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">What I'm working on</span><h2>Latest</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Built downtown Jeddah in 3D</b><span>4,282 standing buildings with estimated heights, and 4,495 outlines cleared since 2020, found by comparing Sentinel-2 imagery. <a href="https://abutaleb012.github.io/jeddah-downtown-3d/" target="_blank" rel="noopener">Open the map</a></span></div></li>
         <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Ranked Jazan's neighborhoods by flood susceptibility</b><span>A terrain index for 17 central districts from the Copernicus 30 m DEM, checked against my storm simulation (rank agreement 0.86). Ar Rehab and As Suways rank highest. <a href="https://abutaleb012.github.io/jazan-flood-risk/" target="_blank" rel="noopener">Open the map</a></span></div></li>
         <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Simulated a heavy storm flooding Jazan City</b><span>An 80 mm, two-hour design storm routed over 30 m terrain with the MRRpy flood model, animated hour by hour. <a href="https://abutaleb012.github.io/jazan-flood-simulation/" target="_blank" rel="noopener">Open the map</a></span></div></li>
         <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Mapped where rainwater ponds in Jazan</b><span>20 terrain-derived priority zones from a Wherobots analysis, on an interactive satellite map. <a href="https://abutaleb012.github.io/jazan-ponding-map/" target="_blank" rel="noopener">Open the map</a></span></div></li>
@@ -370,7 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="kicker">Selected work</span><h2>Six projects I'm proud of</h2></div>
+        <div><span class="kicker">Selected work</span><h2>Seven projects I'm proud of</h2></div>
         <p class="read">Research, humanitarian work, and client delivery. Each one started with a question I couldn't answer from a desk.</p>
       </div>
 
@@ -505,6 +506,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
           </div>
           <div class="chips"><span>Wherobots Cloud</span><span>Apache Sedona</span><span>Spatial SQL</span><span>Sentinel-2 L2A</span><span>Copernicus DEM</span><span>Overture Maps</span></div>
           <div class="repolinks"><span>Code:</span><a href="https://github.com/Abutaleb012/jazan-wherobots" target="_blank" rel="noopener">jazan-wherobots</a><a href="https://github.com/Abutaleb012/jazan-ponding-map" target="_blank" rel="noopener">jazan-ponding-map</a></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="media rv">
+          <div class="frame dk"><img src="img/jeddah_balad.webp" alt="3D view of historic Jeddah (Al-Balad): buildings extruded to estimated heights and colored from pale yellow for one floor to dark red for 13 or more, with landmark names in English and Arabic" width="1200" height="750" loading="lazy" style="height:auto"></div>
+          <div class="frame dk" style="margin-top:.7rem"><img src="img/jeddah_cleared.webp" alt="3D view of downtown Jeddah with standing buildings in warm colors and the flat red outlines of buildings cleared since 2020 east and south of the historic core, inside the King Fahd Road ring" width="1200" height="750" loading="lazy" style="height:auto"></div>
+          <p class="figcap">Top: Al-Balad, colored by estimated floors. Bottom: the outlines cleared since 2020, east and south of the historic core.</p>
+        </div>
+        <div class="txt rv">
+          <span class="kicker">3D city modeling · Change detection · 2026</span>
+          <h3>Downtown Jeddah, the city that remains</h3>
+          <p class="read">Downtown Jeddah has changed more since 2020 than in the decades before, and I wanted to see what is left. I merged Microsoft building footprints from the GlobalBuildingAtlas with OpenStreetMap outlines, gave each building a height, and extruded the result into an interactive 3D map with street and landmark names in English and Arabic.</p>
+          <p class="read">My first model was far too short: against buildings with a known height, the GlobalBuildingAtlas heights were 13 m too low on average. I rebuilt the heights from the GHSL built-up height grid, shared out by each building's relative height, let OpenStreetMap height and level tags take priority, and rounded everything to whole floors. To find what was demolished, I compared median Sentinel-2 composites from 2020 and 2026 and flagged footprints that now sit on smooth, bright, cleared land.</p>
+          <div class="figures">
+            <div><b class="num" data-to="4282">4,282</b><span>buildings still standing in late 2026</span></div>
+            <div><b class="num" data-to="4495">4,495</b><span>building outlines cleared since 2020</span></div>
+            <div><b class="num" data-to="2.5" data-dec="1" data-suf=" m">2.5 m</b><span>footprint alignment with the Sentinel-2 imagery</span></div>
+          </div>
+          <div class="chips"><span>Sentinel-2 L2A</span><span>GHSL</span><span>GlobalBuildingAtlas</span><span>OpenStreetMap</span><span>Python</span><span>deck.gl</span></div>
+          <div class="repolinks"><span>Map and data:</span><a href="https://abutaleb012.github.io/jeddah-downtown-3d/" target="_blank" rel="noopener">Live 3D map</a><a href="https://github.com/Abutaleb012/jeddah-downtown-3d" target="_blank" rel="noopener">jeddah-downtown-3d</a></div>
         </div>
       </article>
     </div>
@@ -664,11 +686,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ticker */
-const TICK=["NASA EMIT","Sentinel-1 SAR","Sentinel-2","Landsat 8","CHIRPS","SRTM","LiDAR","WRI Aqueduct 4.0","ACLED","OpenStreetMap","Google Earth Engine","ArcGIS Pro","ArcGIS Online","QGIS","Python","GeoPandas","OSMnx","Leaflet","6S radiative transfer"];
+const TICK=["NASA EMIT","Sentinel-1 SAR","Sentinel-2","Landsat 8","CHIRPS","SRTM","LiDAR","WRI Aqueduct 4.0","ACLED","OpenStreetMap","Google Earth Engine","ArcGIS Pro","ArcGIS Online","QGIS","Python","GeoPandas","OSMnx","Leaflet","deck.gl","GHSL","6S radiative transfer"];
 document.getElementById("ticker").innerHTML=[...TICK,...TICK].map(t=>`<span>${esc(t)}</span>`).join("");
 
 /* live maps */
 const LIVE=[
+ {img:"live_jeddah3d",t:"Downtown Jeddah in 3D",d:"4,282 standing buildings at estimated heights, and the 4,495 outlines cleared since 2020.",live:PG+"jeddah-downtown-3d/",code:GH+"jeddah-downtown-3d"},
  {img:"live_floodrisk",t:"Jazan flood susceptibility by neighborhood",d:"17 central districts ranked on four terrain measures and checked against an 80 mm storm simulation. Ar Rehab and As Suways rank highest.",live:PG+"jazan-flood-risk/",code:GH+"jazan-flood-risk"},
  {img:"live_flood",t:"Where a heavy storm floods Jazan City",d:"An 80 mm, two-hour design storm puts 8.76 km² of land under water, mostly southeast of the airport. Click any spot for its depth and timing.",live:PG+"jazan-flood-simulation/",code:GH+"jazan-flood-simulation"},
  {img:"live_ponding",t:"Where Jazan's low ground holds water",d:"127 terrain low spots grouped into 20 zones to inspect first after heavy rain, 675 ha of them more than 1 m deep.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
@@ -688,6 +711,7 @@ document.getElementById("gallery").innerHTML=LIVE.map(m=>`
 /* project index */
 const GROUPS={rs:"Remote sensing",ent:"Enterprise GIS",mar:"Marine",urb:"Urban and infrastructure",hum:"Hazards and humanitarian",bim:"GeoBIM and teaching"};
 const P=[
+ {g:"urb",t:"Downtown Jeddah in 3D",c:"3D city model and change detection",p:"2026",d:"Microsoft/GlobalBuildingAtlas footprints merged with OpenStreetMap, heights from GHSL shared out by GBA relative height with OSM tags first, and demolitions found by comparing Sentinel-2 composites from 2020 and 2026.",r:"4,282 standing buildings with a median height of 17.5 m, and 4,495 outlines cleared since 2020.",live:PG+"jeddah-downtown-3d/",code:GH+"jeddah-downtown-3d"},
  {g:"rs",t:"Jazan on Wherobots: building elevation and NDVI",c:"Cloud-native, Apache Sedona",p:"2026",d:"Overture buildings joined with the Copernicus 30 m DEM using RS_ZonalStats, and NDVI from the clearest Sentinel-2 L2A scene clipped from Cloud Optimized GeoTIFFs.",r:"24,229 buildings with mean elevation; 16.5% of land pixels vegetated on 29 April 2025.",code:GH+"jazan-wherobots"},
  {g:"hum",t:"Jazan rainwater ponding priority zones",c:"Cloud-native, Wherobots",p:"2026",d:"Depressions filled in the GEDTM30 terrain model with Priority-Flood, tested for stability after smoothing, and grouped into priority zones for inspection.",r:"127 low spots in 20 zones covering 1,266 ha, 675 ha of it more than 1 m deep.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
  {g:"hum",t:"Jazan flood susceptibility by neighborhood",c:"Terrain screening index, Copernicus GLO-30",p:"2026",d:"Four equally weighted measures per OSM neighborhood: low ground, land at or below 3 m, height above nearest drainage (HAND), and TWI, with flow traced 30 km inland and coastal exposure kept as a separate layer.",r:"Rank agreement with an 80 mm storm simulation of 0.86 across 13 districts, up from 0.73 before the revision.",live:PG+"jazan-flood-risk/",code:GH+"jazan-flood-risk"},
