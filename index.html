@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ali Abutaleb, PhD | Remote Sensing and GIS</title>
-<meta name="description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, 3D city models, and live web maps.">
+<meta name="description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, soil wetness from Sentinel-2, 3D city models, and live web maps.">
 <meta name="author" content="Ali Abutaleb, PhD">
 <link rel="canonical" href="https://abutaleb012.github.io/">
 <link rel="alternate" hreflang="en" href="https://abutaleb012.github.io/">
 <link rel="alternate" hreflang="ar" href="https://abutaleb012.github.io/ar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ali Abutaleb, PhD | Remote Sensing and GIS">
-<meta property="og:description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, 3D city models, and live web maps.">
+<meta property="og:description" content="Ali Abutaleb, PhD. Remote sensing scientist and GIS consultant: oil spill detection with hyperspectral imagery, humanitarian GEOINT, marine baselines, soil wetness from Sentinel-2, 3D city models, and live web maps.">
 <meta property="og:url" content="https://abutaleb012.github.io/">
 <meta property="og:image" content="https://abutaleb012.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -358,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">What I'm working on</span><h2>Latest</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Tested whether OPTRAM wetness holds up through the seasons</b><span>In Jazan and at Walnut Gulch, Arizona, one pooled pair of edges makes the dry winter look wet. A web atlas with a guided tour shows both sites. <a href="https://abutaleb012.github.io/jazan-optram-seasonal-bias/" target="_blank" rel="noopener">Take the tour</a></span></div></li>
         <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Built downtown Jeddah in 3D</b><span>4,282 standing buildings with estimated heights, and 4,495 outlines cleared since 2020, found by comparing Sentinel-2 imagery. <a href="https://abutaleb012.github.io/jeddah-downtown-3d/" target="_blank" rel="noopener">Open the map</a></span></div></li>
         <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Ranked Jazan's neighborhoods by flood susceptibility</b><span>A terrain index for 17 central districts from the Copernicus 30 m DEM, checked against my storm simulation (rank agreement 0.86). Ar Rehab and As Suways rank highest. <a href="https://abutaleb012.github.io/jazan-flood-risk/" target="_blank" rel="noopener">Open the map</a></span></div></li>
         <li class="rv"><time datetime="2026-12">Dec 2026</time><div><b>Simulated a heavy storm flooding Jazan City</b><span>An 80 mm, two-hour design storm routed over 30 m terrain with the MRRpy flood model, animated hour by hour. <a href="https://abutaleb012.github.io/jazan-flood-simulation/" target="_blank" rel="noopener">Open the map</a></span></div></li>
@@ -371,7 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="kicker">Selected work</span><h2>Seven projects I'm proud of</h2></div>
+        <div><span class="kicker">Selected work</span><h2>Eight projects I'm proud of</h2></div>
         <p class="read">Research, humanitarian work, and client delivery. Each one started with a question I couldn't answer from a desk.</p>
       </div>
 
@@ -529,6 +530,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
           <div class="repolinks"><span>Map and data:</span><a href="https://abutaleb012.github.io/jeddah-downtown-3d/" target="_blank" rel="noopener">Live 3D map</a><a href="https://github.com/Abutaleb012/jeddah-downtown-3d" target="_blank" rel="noopener">jeddah-downtown-3d</a></div>
         </div>
       </article>
+      <article class="case flip">
+        <div class="media rv">
+          <div class="frame dk"><img src="img/optram_jazan.webp" alt="Web atlas view of Jazan's winter excess in OPTRAM wetness, blue where winter reads wetter, with a cell popup showing a farm cell's monthly wetness peaking in December" width="1440" height="900" loading="lazy" style="height:auto"></div>
+          <div class="frame dk" style="margin-top:.7rem"><img src="img/optram_wg.webp" alt="Web atlas view of Walnut Gulch, Arizona, with a ground station popup comparing the seasonal shapes of soil moisture, OPTRAM wetness, and sun angle" width="1440" height="900" loading="lazy" style="height:auto"></div>
+          <p class="figcap">Top: Jazan's winter excess, with one farm cell's 12-month cycle. Bottom: Walnut Gulch, with a ground station's seasonal curve against OPTRAM wetness.</p>
+        </div>
+        <div class="txt rv">
+          <span class="kicker">Remote sensing research · Soil moisture · 2026</span>
+          <h3>Does one trapezoid fit every season?</h3>
+          <p class="read">OPTRAM turns Sentinel-2 shortwave infrared and NDVI into a relative wetness between a dry edge and a wet edge, and most studies fit one pooled pair of edges to every date. In Jazan, that gave me a surface that is wettest in December, the dry season. Sentinel-1 radar, SMAP, and ERA5-Land disagreed: their winter rise was only 0.13 to 0.22 of their August rise.</p>
+          <p class="read">Jazan has no open soil-moisture stations, so I repeated the analysis at Walnut Gulch, Arizona, where two ground stations measure the soil directly. The result was the same. The dry edge rose every winter, and OPTRAM overstated winter wetness by 0.40 and 0.46 against the stations. Separate winter edges remove the excess only by construction, so I wrote a simple check for anyone using the method in drylands and built a web atlas with a guided tour of both sites.</p>
+          <div class="figures">
+            <div><b class="num" data-to="0.63" data-dec="2">0.63</b><span>December wetness over vegetated Jazan, against 0.44 in August</span></div>
+            <div><b class="num" data-to="0.56" data-dec="2">0.56</b><span>rise of the dry edge at NDVI 0.40 at Walnut Gulch (0.12 in Jazan)</span></div>
+            <div><b class="num" data-to="0.46" data-dec="2">0.46</b><span>winter overstatement of wetness at a ground station</span></div>
+          </div>
+          <div class="chips"><span>Sentinel-2</span><span>Sentinel-1 SAR</span><span>SMAP L4</span><span>ERA5-Land</span><span>CHIRPS</span><span>Google Earth Engine</span><span>Python</span><span>Leaflet</span></div>
+          <p class="meta">Paper under review.</p>
+          <div class="repolinks"><span>Atlas, code, and data:</span><a href="https://abutaleb012.github.io/jazan-optram-seasonal-bias/" target="_blank" rel="noopener">Live atlas</a><a href="https://github.com/Abutaleb012/jazan-optram-seasonal-bias" target="_blank" rel="noopener">jazan-optram-seasonal-bias</a><a href="https://doi.org/10.5281/zenodo.25735716" target="_blank" rel="noopener">Zenodo</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -609,6 +631,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
       </div>
       <ol class="pubs">
         <li class="rv"><span class="y">2023</span><div><b>Integrating Nonlinear Kernel-Based Detector Algorithms and Minimum Noise Fraction for Advanced Oil-Spill Detection with Hyperspectral Imagery</b><span>PhD dissertation, George Mason University</span></div><em class="st done">Completed</em></li>
+        <li class="rv"><span class="y">2026</span><div><b>Pooled OPTRAM edges are not seasonally stable in two drylands: Jazan, Saudi Arabia, and Walnut Gulch, Arizona</b><span>Journal manuscript, with data and code on <a href="https://doi.org/10.5281/zenodo.25735716" target="_blank" rel="noopener">Zenodo</a></span></div><em class="st">Under review</em></li>
         <li class="rv"><span class="y">2026</span><div><b>Radiative-Transfer-Based Synthetic Hyperspectral Dataset for Target Detection under Desert Atmospheric Conditions</b><span>Manuscript prepared for IEEE Transactions on Geoscience and Remote Sensing</span></div><em class="st">In preparation</em></li>
         <li class="rv"><span class="y">2026</span><div><b>Blue carbon stocks in Red Sea mangroves at JCPDI</b><span>Manuscript for Marine Pollution Bulletin</span></div><em class="st">In preparation</em></li>
         <li class="rv"><span class="y">2026</span><div><b>Saudi data centers and water stress</b><span>Conference abstract, IAEE MENA 2026</span></div><em class="st">Abstract</em></li>
@@ -686,11 +709,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ticker */
-const TICK=["NASA EMIT","Sentinel-1 SAR","Sentinel-2","Landsat 8","CHIRPS","SRTM","LiDAR","WRI Aqueduct 4.0","ACLED","OpenStreetMap","Google Earth Engine","ArcGIS Pro","ArcGIS Online","QGIS","Python","GeoPandas","OSMnx","Leaflet","deck.gl","GHSL","6S radiative transfer"];
+const TICK=["NASA EMIT","Sentinel-1 SAR","Sentinel-2","Landsat 8","CHIRPS","SMAP","ERA5-Land","SRTM","LiDAR","WRI Aqueduct 4.0","ACLED","OpenStreetMap","Google Earth Engine","ArcGIS Pro","ArcGIS Online","QGIS","Python","GeoPandas","OSMnx","Leaflet","deck.gl","GHSL","6S radiative transfer"];
 document.getElementById("ticker").innerHTML=[...TICK,...TICK].map(t=>`<span>${esc(t)}</span>`).join("");
 
 /* live maps */
 const LIVE=[
+ {img:"live_optram",t:"One trapezoid, two drylands",d:"OPTRAM wetness in Jazan and at Walnut Gulch, Arizona, with a 9-step guided tour, two ground stations, and a swipe between pooled and season-specific edges.",live:PG+"jazan-optram-seasonal-bias/",code:GH+"jazan-optram-seasonal-bias"},
  {img:"live_jeddah3d",t:"Downtown Jeddah in 3D",d:"4,282 standing buildings at estimated heights, and the 4,495 outlines cleared since 2020.",live:PG+"jeddah-downtown-3d/",code:GH+"jeddah-downtown-3d"},
  {img:"live_floodrisk",t:"Jazan flood susceptibility by neighborhood",d:"17 central districts ranked on four terrain measures and checked against an 80 mm storm simulation. Ar Rehab and As Suways rank highest.",live:PG+"jazan-flood-risk/",code:GH+"jazan-flood-risk"},
  {img:"live_flood",t:"Where a heavy storm floods Jazan City",d:"An 80 mm, two-hour design storm puts 8.76 km² of land under water, mostly southeast of the airport. Click any spot for its depth and timing.",live:PG+"jazan-flood-simulation/",code:GH+"jazan-flood-simulation"},
@@ -711,6 +735,7 @@ document.getElementById("gallery").innerHTML=LIVE.map(m=>`
 /* project index */
 const GROUPS={rs:"Remote sensing",ent:"Enterprise GIS",mar:"Marine",urb:"Urban and infrastructure",hum:"Hazards and humanitarian",bim:"GeoBIM and teaching"};
 const P=[
+ {g:"rs",t:"Seasonal stability of OPTRAM soil wetness",c:"Jazan and Walnut Gulch, Arizona",p:"2026",d:"Monthly Sentinel-2 OPTRAM wetness from 2019 to 2026 in Google Earth Engine, checked against Sentinel-1, SMAP L4, ERA5-Land, CHIRPS, and two ground soil-moisture stations.",r:"Pooled edges make the dry winter look wet: the dry edge rose every winter, and wetness was overstated by 0.40 and 0.46 at the stations. Paper under review.",live:PG+"jazan-optram-seasonal-bias/",code:GH+"jazan-optram-seasonal-bias"},
  {g:"urb",t:"Downtown Jeddah in 3D",c:"3D city model and change detection",p:"2026",d:"Microsoft/GlobalBuildingAtlas footprints merged with OpenStreetMap, heights from GHSL shared out by GBA relative height with OSM tags first, and demolitions found by comparing Sentinel-2 composites from 2020 and 2026.",r:"4,282 standing buildings with a median height of 17.5 m, and 4,495 outlines cleared since 2020.",live:PG+"jeddah-downtown-3d/",code:GH+"jeddah-downtown-3d"},
  {g:"rs",t:"Jazan on Wherobots: building elevation and NDVI",c:"Cloud-native, Apache Sedona",p:"2026",d:"Overture buildings joined with the Copernicus 30 m DEM using RS_ZonalStats, and NDVI from the clearest Sentinel-2 L2A scene clipped from Cloud Optimized GeoTIFFs.",r:"24,229 buildings with mean elevation; 16.5% of land pixels vegetated on 29 April 2025.",code:GH+"jazan-wherobots"},
  {g:"hum",t:"Jazan rainwater ponding priority zones",c:"Cloud-native, Wherobots",p:"2026",d:"Depressions filled in the GEDTM30 terrain model with Priority-Flood, tested for stability after smoothing, and grouped into priority zones for inspection.",r:"127 low spots in 20 zones covering 1,266 ha, 675 ha of it more than 1 m deep.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},

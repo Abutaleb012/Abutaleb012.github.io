@@ -381,6 +381,7 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:1.4rem"><div><span class="kicker">ما أعمل عليه</span><h2>آخر المستجدات</h2></div></div>
       <ol class="latest">
+        <li class="rv"><time datetime="2026-12">ديسمبر 2026</time><div><b>اختبرتُ ثبات رطوبة OPTRAM عبر الفصول</b><span>في جازان ووالنت غولش بأريزونا، يجعل زوج الحواف المجمّع الشتاء الجاف يبدو رطباً. ويعرض أطلس تفاعلي بجولة إرشادية الموقعين. <a href="https://abutaleb012.github.io/jazan-optram-seasonal-bias/" target="_blank" rel="noopener">ابدأ الجولة</a></span></div></li>
         <li class="rv"><time datetime="2026-12">ديسمبر 2026</time><div><b>بنيتُ وسط جدة في ثلاثة أبعاد</b><span>4,282 مبنى قائماً بارتفاعات تقديرية، و4,495 مبنى أُزيل منذ 2020 رُصدت بمقارنة صور Sentinel-2. <a href="https://abutaleb012.github.io/jeddah-downtown-3d/" target="_blank" rel="noopener">افتح الخريطة</a></span></div></li>
         <li class="rv"><time datetime="2026-12">ديسمبر 2026</time><div><b>رتّبتُ أحياء جازان حسب قابلية التعرض للفيضان</b><span>مؤشر تضاريسي لـ17 حياً في وسط المدينة من نموذج الارتفاعات Copernicus بدقة 30 م، تحققتُ منه بمقارنته بمحاكاة العاصفة (توافق في الترتيب 0.86). أعلى الأحياء قابليةً: الرحاب والسويس. <a href="https://abutaleb012.github.io/jazan-flood-risk/" target="_blank" rel="noopener">افتح الخريطة</a></span></div></li>
         <li class="rv"><time datetime="2026-12">ديسمبر 2026</time><div><b>حاكيتُ عاصفة مطرية غزيرة تُغرق مدينة جازان</b><span>عاصفة تصميمية بمقدار 80 مم خلال ساعتين، وُجّهت مياهها فوق تضاريس بدقة 30 م باستخدام نموذج الفيضانات MRRpy، مع عرض متحرك ساعة بساعة. <a href="https://abutaleb012.github.io/jazan-flood-simulation/" target="_blank" rel="noopener">افتح الخريطة</a></span></div></li>
@@ -394,7 +395,7 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="kicker">أعمال مختارة</span><h2>سبعة مشاريع أعتز بها</h2></div>
+        <div><span class="kicker">أعمال مختارة</span><h2>ثمانية مشاريع أعتز بها</h2></div>
         <p class="read">بحث علمي، وعمل إنساني، ومشاريع للعملاء. كل واحد منها بدأ بسؤال لم أستطع الإجابة عنه من خلف المكتب.</p>
       </div>
 
@@ -552,6 +553,27 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
           <div class="repolinks"><span>الخريطة والبيانات:</span><a href="https://abutaleb012.github.io/jeddah-downtown-3d/" target="_blank" rel="noopener">الخريطة ثلاثية الأبعاد</a><a href="https://github.com/Abutaleb012/jeddah-downtown-3d" target="_blank" rel="noopener">jeddah-downtown-3d</a></div>
         </div>
       </article>
+      <article class="case flip">
+        <div class="media rv">
+          <div class="frame dk"><img src="../img/optram_jazan.webp" alt="عرض من الأطلس التفاعلي لفائض رطوبة الشتاء في جازان، بالأزرق حيث يبدو الشتاء أرطب، مع نافذة خلية زراعية تبلغ رطوبتها الشهرية ذروتها في ديسمبر" width="1440" height="900" loading="lazy" style="height:auto"></div>
+          <div class="frame dk" style="margin-top:.7rem"><img src="../img/optram_wg.webp" alt="عرض من الأطلس التفاعلي لوالنت غولش بأريزونا، مع نافذة محطة أرضية تقارن الشكل الموسمي لرطوبة التربة ورطوبة OPTRAM وزاوية الشمس" width="1440" height="900" loading="lazy" style="height:auto"></div>
+          <p class="figcap">في الأعلى: فائض الشتاء في جازان مع الدورة الشهرية لخلية زراعية. في الأسفل: والنت غولش مع المنحنى الموسمي لمحطة أرضية مقارنة برطوبة OPTRAM.</p>
+        </div>
+        <div class="txt rv">
+          <span class="kicker">أبحاث الاستشعار عن بعد · رطوبة التربة · 2026</span>
+          <h3>هل يصلح شبه منحرف واحد لكل الفصول؟</h3>
+          <p class="read">تحوّل طريقة OPTRAM انعكاس الأشعة تحت الحمراء القصيرة في Sentinel-2 ومؤشر NDVI إلى رطوبة نسبية بين حافة جافة وحافة رطبة، ومعظم الدراسات تطبّق زوجاً واحداً مجمّعاً من الحواف على كل التواريخ. في جازان أعطاني ذلك سطحاً أرطب ما يكون في ديسمبر، وهو موسم الجفاف. ولم تتفق معه بيانات رادار Sentinel-1 وSMAP وERA5-Land، إذ لم يتجاوز ارتفاعها في الشتاء 0.13 إلى 0.22 من ارتفاعها في أغسطس.</p>
+          <p class="read">لا توجد في جازان محطات مفتوحة لقياس رطوبة التربة، فكررتُ التحليل في والنت غولش بأريزونا، حيث تقيس محطتان أرضيتان التربة مباشرة. وجاءت النتيجة نفسها: ارتفعت الحافة الجافة كل شتاء، وبالغت OPTRAM في رطوبة الشتاء بمقدار 0.40 و0.46 مقارنة بالمحطتين. والحواف الشتوية المنفصلة تزيل هذا الفائض بحكم طريقة الحساب فقط، لذا كتبتُ اختباراً بسيطاً لمن يستخدم الطريقة في المناطق الجافة، وبنيتُ أطلساً تفاعلياً بجولة إرشادية للموقعين.</p>
+          <div class="figures">
+            <div><b class="num" data-to="0.63" data-dec="2">0.63</b><span>رطوبة ديسمبر فوق الأراضي المزروعة في جازان، مقابل 0.44 في أغسطس</span></div>
+            <div><b class="num" data-to="0.56" data-dec="2">0.56</b><span>ارتفاع الحافة الجافة عند NDVI 0.40 في والنت غولش (0.12 في جازان)</span></div>
+            <div><b class="num" data-to="0.46" data-dec="2">0.46</b><span>مبالغة في رطوبة الشتاء عند إحدى المحطتين الأرضيتين</span></div>
+          </div>
+          <div class="chips"><span>Sentinel-2</span><span>Sentinel-1 SAR</span><span>SMAP L4</span><span>ERA5-Land</span><span>CHIRPS</span><span>Google Earth Engine</span><span>Python</span><span>Leaflet</span></div>
+          <p class="meta">الورقة قيد التحكيم.</p>
+          <div class="repolinks"><span>الأطلس والكود والبيانات:</span><a href="https://abutaleb012.github.io/jazan-optram-seasonal-bias/" target="_blank" rel="noopener">الأطلس التفاعلي</a><a href="https://github.com/Abutaleb012/jazan-optram-seasonal-bias" target="_blank" rel="noopener">jazan-optram-seasonal-bias</a><a href="https://doi.org/10.5281/zenodo.25735716" target="_blank" rel="noopener">Zenodo</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -632,6 +654,7 @@ h1,h2,h3{line-height:1.3;letter-spacing:0!important}
       </div>
       <ol class="pubs">
         <li class="rv"><span class="y">2023</span><div><b dir="ltr">Integrating Nonlinear Kernel-Based Detector Algorithms and Minimum Noise Fraction for Advanced Oil-Spill Detection with Hyperspectral Imagery</b><span>أطروحة دكتوراه، جامعة جورج ميسون</span></div><em class="st done">مكتملة</em></li>
+        <li class="rv"><span class="y">2026</span><div><b dir="ltr">Pooled OPTRAM edges are not seasonally stable in two drylands: Jazan, Saudi Arabia, and Walnut Gulch, Arizona</b><span>مخطوطة لمجلة علمية، مع البيانات والكود على <a href="https://doi.org/10.5281/zenodo.25735716" target="_blank" rel="noopener">Zenodo</a></span></div><em class="st">قيد التحكيم</em></li>
         <li class="rv"><span class="y">2026</span><div><b dir="ltr">Radiative-Transfer-Based Synthetic Hyperspectral Dataset for Target Detection under Desert Atmospheric Conditions</b><span>مخطوطة مُعدّة لمجلة IEEE Transactions on Geoscience and Remote Sensing</span></div><em class="st">قيد الإعداد</em></li>
         <li class="rv"><span class="y">2026</span><div><b>مخزون الكربون الأزرق في أشجار المانغروف على البحر الأحمر</b><span>مخطوطة لمجلة Marine Pollution Bulletin</span></div><em class="st">قيد الإعداد</em></li>
         <li class="rv"><span class="y">2026</span><div><b>مراكز البيانات السعودية والإجهاد المائي</b><span>ملخص مؤتمر IAEE MENA 2026</span></div><em class="st">ملخص</em></li>
@@ -709,11 +732,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ticker */
-const TICK=["NASA EMIT","Sentinel-1 SAR","Sentinel-2","Landsat 8","CHIRPS","SRTM","LiDAR","WRI Aqueduct 4.0","ACLED","OpenStreetMap","Google Earth Engine","ArcGIS Pro","ArcGIS Online","QGIS","Python","GeoPandas","OSMnx","Leaflet","deck.gl","GHSL","6S radiative transfer"];
+const TICK=["NASA EMIT","Sentinel-1 SAR","Sentinel-2","Landsat 8","CHIRPS","SMAP","ERA5-Land","SRTM","LiDAR","WRI Aqueduct 4.0","ACLED","OpenStreetMap","Google Earth Engine","ArcGIS Pro","ArcGIS Online","QGIS","Python","GeoPandas","OSMnx","Leaflet","deck.gl","GHSL","6S radiative transfer"];
 document.getElementById("ticker").innerHTML=[...TICK,...TICK].map(t=>`<span>${esc(t)}</span>`).join("");
 
 /* live maps */
 const LIVE=[
+ {img:"live_optram",t:"شبه منحرف واحد ومنطقتان جافتان",d:"رطوبة OPTRAM في جازان ووالنت غولش بأريزونا، بجولة إرشادية من 9 خطوات ومحطتين أرضيتين ومقارنة بالسحب بين الحواف المجمّعة والموسمية.",live:PG+"jazan-optram-seasonal-bias/",code:GH+"jazan-optram-seasonal-bias"},
  {img:"live_jeddah3d",t:"وسط جدة في ثلاثة أبعاد",d:"4,282 مبنى قائماً بارتفاعات تقديرية، و4,495 مبنى أُزيل منذ 2020.",live:PG+"jeddah-downtown-3d/",code:GH+"jeddah-downtown-3d"},
  {img:"live_floodrisk",t:"قابلية التعرض للفيضان في أحياء جازان",d:"17 حياً في وسط جازان مرتّبة بأربعة مقاييس تضاريسية، ومقارَنة بمحاكاة عاصفة مطرية بمقدار 80 مم. الرحاب والسويس في أعلى الترتيب.",live:PG+"jazan-flood-risk/",code:GH+"jazan-flood-risk"},
  {img:"live_flood",t:"أين تُغرق العاصفة الغزيرة مدينة جازان",d:"عاصفة تصميمية بمقدار 80 مم خلال ساعتين تغمر 8.76 كم² من اليابسة، معظمها جنوب شرق المطار. انقر أي موقع لمعرفة عمق المياه وتوقيتها.",live:PG+"jazan-flood-simulation/",code:GH+"jazan-flood-simulation"},
@@ -734,6 +758,7 @@ document.getElementById("gallery").innerHTML=LIVE.map(m=>`
 /* project index */
 const GROUPS={rs:"الاستشعار عن بعد",ent:"نظم المعلومات المؤسسية",mar:"البيئة البحرية",urb:"المدن والبنية التحتية",hum:"المخاطر والعمل الإنساني",bim:"GeoBIM والتعليم"};
 const P=[
+ {g:"rs",t:"ثبات رطوبة OPTRAM عبر الفصول",c:"جازان ووالنت غولش بأريزونا",p:"2026",d:"رطوبة OPTRAM شهرية من Sentinel-2 بين 2019 و2026 في Google Earth Engine، مقارنة ببيانات Sentinel-1 وSMAP L4 وERA5-Land وCHIRPS ومحطتين أرضيتين لرطوبة التربة.",r:"الحواف المجمّعة تجعل الشتاء الجاف يبدو رطباً: ارتفعت الحافة الجافة كل شتاء، وبالغت الطريقة في رطوبة الشتاء بمقدار 0.40 و0.46 عند المحطتين. الورقة قيد التحكيم.",live:PG+"jazan-optram-seasonal-bias/",code:GH+"jazan-optram-seasonal-bias"},
  {g:"urb",t:"وسط جدة في ثلاثة أبعاد",c:"نموذج مدينة ثلاثي الأبعاد ورصد التغير",p:"2026",d:"مضلعات Microsoft/GlobalBuildingAtlas مدموجة مع OpenStreetMap، وارتفاعات من GHSL موزّعة حسب الارتفاع النسبي من GBA مع تقديم وسوم OSM، ورصد الإزالة بمقارنة صور Sentinel-2 المركّبة بين 2020 و2026.",r:"4,282 مبنى قائماً بارتفاع وسيط 17.5 م، و4,495 مبنى أُزيل منذ 2020.",live:PG+"jeddah-downtown-3d/",code:GH+"jeddah-downtown-3d"},
  {g:"rs",t:"جازان على Wherobots: ارتفاع المباني ومؤشر NDVI",c:"تحليل سحابي، Apache Sedona",p:"2026",d:"ربط مباني Overture بنموذج الارتفاع Copernicus بدقة 30 م باستخدام RS_ZonalStats، وحساب NDVI من أصفى مشهد Sentinel-2 L2A مقتطعاً من ملفات GeoTIFF المحسّنة للسحابة.",r:"24,229 مبنى بمتوسط ارتفاع، و16.5% من بكسلات اليابسة مغطاة بالنبات في 29 أبريل 2025.",code:GH+"jazan-wherobots"},
  {g:"hum",t:"مناطق أولوية تجمّع مياه الأمطار في جازان",c:"تحليل سحابي، Wherobots",p:"2026",d:"ملء المنخفضات في نموذج التضاريس GEDTM30 بخوارزمية Priority-Flood، واختبار ثباتها بعد التنعيم، ثم تجميعها في مناطق أولوية للفحص.",r:"127 منخفضاً في 20 منطقة تغطي 1,266 هكتاراً، منها 675 هكتاراً بعمق يزيد على متر.",live:PG+"jazan-ponding-map/",code:GH+"jazan-ponding-map"},
